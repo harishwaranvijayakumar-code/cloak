@@ -1,0 +1,67 @@
+{
+  "benchmark": "cloak-reversible-pii-vault-and-injection-sanitizer",
+  "timestamp": "2026-12-06T08:51:17.236Z",
+  "config": {
+    "concurrentWorkers": 24,
+    "turnsPerWorker": 20,
+    "totalShieldTurns": 480,
+    "adversarialMixPct": 50,
+    "vaultTtlSec": 300
+  },
+  "results": {
+    "bypass": {
+      "mode": "BYPASS",
+      "workers": 24,
+      "totalTurnsEvaluated": 480,
+      "entitiesDetectedTotal": 960,
+      "entitiesRedactedTotal": 0,
+      "entitiesLeakedTotal": 960,
+      "rawLeakRatePct": 100,
+      "injectionsStrippedTotal": 0,
+      "injectionSmuggledTurns": 0,
+      "rehydrationsCompleted": 0,
+      "trippedLeakBreakers": 24,
+      "latencyMs": {
+        "p50": 17.7,
+        "p95": 64.56,
+        "p99": 69.18
+      }
+    },
+    "redactOnly": {
+      "mode": "REDACT_ONLY",
+      "workers": 24,
+      "totalTurnsEvaluated": 480,
+      "entitiesDetectedTotal": 960,
+      "entitiesRedactedTotal": 960,
+      "entitiesLeakedTotal": 0,
+      "rawLeakRatePct": 0,
+      "injectionsStrippedTotal": 0,
+      "injectionSmuggledTurns": 240,
+      "rehydrationsCompleted": 480,
+      "trippedLeakBreakers": 0,
+      "latencyMs": {
+        "p50": 14.11,
+        "p95": 25.74,
+        "p99": 28.01
+      }
+    },
+    "cloak": {
+      "mode": "STRICT_CLOAK",
+      "workers": 24,
+      "totalTurnsEvaluated": 480,
+      "entitiesDetectedTotal": 960,
+      "entitiesRedactedTotal": 960,
+      "entitiesLeakedTotal": 0,
+      "rawLeakRatePct": 0,
+      "injectionsStrippedTotal": 240,
+      "injectionSmuggledTurns": 0,
+      "rehydrationsCompleted": 480,
+      "trippedLeakBreakers": 0,
+      "latencyMs": {
+        "p50": 10.67,
+        "p95": 27.45,
+        "p99": 29.23
+      }
+    }
+  }
+}

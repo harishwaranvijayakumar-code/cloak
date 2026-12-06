@@ -1,0 +1,21 @@
+{
+  "name": "cloak",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:proxy": "npm run dev --workspace=@cloak/proxy",
+    "dev:web": "npm run dev --workspace=@cloak/web",
+    "build": "npm run build --workspace=@cloak/web",
+    "start": "npm run start --workspace=@cloak/proxy",
+    "typecheck": "npm run typecheck --workspace=@cloak/proxy && npm run typecheck --workspace=@cloak/web",
+    "test": "npm run test --workspace=@cloak/proxy",
+    "bench": "npm run bench --workspace=@cloak/proxy"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
